@@ -30,6 +30,9 @@ CREATE TABLE IF NOT EXISTS users (
   username TEXT NOT NULL UNIQUE,
   name TEXT NOT NULL,
   email TEXT,
+  phone_number TEXT,
+  bank_account_number TEXT,
+  bank_name TEXT,
   role TEXT NOT NULL DEFAULT 'regional',
   regional_id INTEGER REFERENCES regionals(id),
   title TEXT,
@@ -235,6 +238,9 @@ CREATE INDEX IF NOT EXISTS idx_employee_code ON employees(code);
   const cols = db.prepare('PRAGMA table_info(users)').all().map((c) => c.name);
   if (!cols.includes('menu_access')) db.exec('ALTER TABLE users ADD COLUMN menu_access TEXT');
   if (!cols.includes('employee_code')) db.exec('ALTER TABLE users ADD COLUMN employee_code TEXT');
+  if (!cols.includes('phone_number')) db.exec('ALTER TABLE users ADD COLUMN phone_number TEXT');
+  if (!cols.includes('bank_account_number')) db.exec('ALTER TABLE users ADD COLUMN bank_account_number TEXT');
+  if (!cols.includes('bank_name')) db.exec('ALTER TABLE users ADD COLUMN bank_name TEXT');
   db.exec(`UPDATE users SET employee_code = (
       SELECT e.code FROM employees e
       WHERE lower(e.name) = lower(users.name) AND e.code LIKE '01.%'
