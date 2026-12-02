@@ -1,0 +1,13 @@
+{"timestamp":"2026-12-02T04:30:13.100Z","level":"LOG","message":""}
+{"timestamp":"2026-12-02T04:30:13.101Z","level":"LOG","message":"  PT. RAIH BINTANG — Aplikasi Pengajuan Anggaran & Jurnal"}
+{"timestamp":"2026-12-02T04:30:13.101Z","level":"LOG","message":"  Server aktif di  http://localhost:3000"}
+{"timestamp":"2026-12-02T04:30:13.101Z","level":"LOG","message":"  Data tersimpan di /home/u217516180/rb-data-aplikasi-rb"}
+{"timestamp":"2026-12-02T04:30:13.101Z","level":"LOG","message":"  Gunakan akun yang diberikan Administrator untuk masuk."}
+{"timestamp":"2026-12-02T04:30:13.101Z","level":"LOG","message":""}
+{"timestamp":"2026-12-02T04:30:24.781Z","level":"LOG","message":""}
+{"timestamp":"2026-12-02T04:30:24.782Z","level":"LOG","message":"  PT. RAIH BINTANG — Aplikasi Pengajuan Anggaran & Jurnal"}
+{"timestamp":"2026-12-02T04:30:24.782Z","level":"LOG","message":"  Server aktif di  http://localhost:3000"}
+{"timestamp":"2026-12-02T04:30:24.782Z","level":"LOG","message":"  Data tersimpan di /home/u217516180/rb-data-aplikasi-rb"}
+{"timestamp":"2026-12-02T04:30:24.782Z","level":"LOG","message":"  Gunakan akun yang diberikan Administrator untuk masuk."}
+{"timestamp":"2026-12-02T04:30:24.782Z","level":"LOG","message":""}
+{"timestamp":"2026-12-02T04:37:13.513Z","level":"ERROR","message":"lsnode: no request in 300 seconds, exit."}

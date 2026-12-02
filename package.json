@@ -1,0 +1,16 @@
+{
+  "name": "aplikasi-rb",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Aplikasi Pengajuan Anggaran & Jurnal Pemakaian per Regional - PT. Raih Bintang",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "seed": "node src/seed.js",
+    "reset": "node src/seed.js --reset"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}
