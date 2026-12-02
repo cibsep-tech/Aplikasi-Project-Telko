@@ -147,7 +147,8 @@ function readBinaryBody(req, limit) {
 
 const PUBLIC_USER_FIELDS_SQL = `
   u.signature_data,
-  u.id, u.username, u.name, u.email, u.role, u.regional_id, u.title, u.active,
+  u.id, u.username, u.name, u.email, u.phone_number, u.bank_account_number, u.bank_name,
+  u.role, u.regional_id, u.title, u.active,
   u.menu_access, u.employee_code,
   r.name AS regional_name, r.code AS regional_code, r.type AS regional_type
 `;
@@ -289,6 +290,9 @@ function cleanUser(row) {
     username: row.username,
     name: row.name,
     email: row.email,
+    phone_number: row.phone_number || '',
+    bank_account_number: row.bank_account_number || '',
+    bank_name: row.bank_name || '',
     role: row.role,
     regional_id: row.regional_id,
     regional_name: row.regional_name,
@@ -366,6 +370,43 @@ route('PUT', '/api/auth/signature', ({ user, body }) => {
   db.prepare('UPDATE users SET signature_data = ? WHERE id = ?').run(signature || null, user.id);
   audit(user, 'update', 'profile_signature', user.id, signature ? 'Simpan tanda tangan profil' : 'Hapus tanda tangan profil');
   return { ok: true, signature_data: signature || null };
+});
+
+route('PUT', '/api/auth/profile', ({ user, body }) => {
+  const email = String(body.email || '').trim();
+  const phoneNumber = String(body.phone_number || '').trim();
+  const bankAccountNumber = String(body.bank_account_number || '').trim();
+  const bankName = String(body.bank_name || '').trim();
+
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    const err = new Error('Format email tidak valid');
+    err.status = 400;
+    throw err;
+  }
+  if (phoneNumber && !/^[0-9+().\s-]{6,30}$/.test(phoneNumber)) {
+    const err = new Error('Format nomor HP tidak valid');
+    err.status = 400;
+    throw err;
+  }
+  if (bankAccountNumber && !/^[0-9\s-]{6,30}$/.test(bankAccountNumber)) {
+    const err = new Error('Format nomor rekening tidak valid');
+    err.status = 400;
+    throw err;
+  }
+
+  db.prepare(`
+    UPDATE users
+    SET email = ?, phone_number = ?, bank_account_number = ?, bank_name = ?
+    WHERE id = ?
+  `).run(email || null, phoneNumber || null, bankAccountNumber || null, bankName || null, user.id);
+  audit(user, 'update', 'profile', user.id, 'Perbarui data profil');
+  return {
+    ok: true,
+    email: email || null,
+    phone_number: phoneNumber,
+    bank_account_number: bankAccountNumber,
+    bank_name: bankName,
+  };
 });
 
 route('GET', '/api/public/regionals', () => ({

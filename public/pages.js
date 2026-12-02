@@ -100,14 +100,21 @@ export async function pageProfil() {
     ${pageHead('Profil Saya', 'Kelola data akun dan tanda tangan untuk approval', '')}
     <div class="grid grid-2">
       <div class="card card-pad">
-        <div class="section-title">Informasi Pengguna</div>
+        <div class="section-title">Informasi Pengguna &amp; Rekening</div>
         <div class="stat-strip" style="gap:18px;margin-top:12px">
           <div class="item"><div class="l">Nama</div><div class="v" style="font-size:14px">${esc(u.name || '')}</div></div>
           <div class="item"><div class="l">Username</div><div class="v" style="font-size:14px">${esc(u.username || '')}</div></div>
           <div class="item"><div class="l">Jabatan</div><div class="v" style="font-size:14px">${esc(u.title || roleLabel(u.role))}</div></div>
         </div>
+        <div class="form-grid" style="margin-top:16px">
+          <div class="field"><label>Email</label><input class="input" id="profile-email" type="email" value="${esc(u.email || '')}" placeholder="nama@perusahaan.com" autocomplete="email"></div>
+          <div class="field"><label>No. HP</label><input class="input" id="profile-phone" type="tel" value="${esc(u.phone_number || '')}" placeholder="08xxxxxxxxxx" autocomplete="tel"></div>
+          <div class="field"><label>No. Rekening</label><input class="input" id="profile-bank-account" value="${esc(u.bank_account_number || '')}" placeholder="Nomor rekening" inputmode="numeric" autocomplete="off"></div>
+          <div class="field"><label>Nama Bank</label><input class="input" id="profile-bank-name" value="${esc(u.bank_name || '')}" placeholder="Contoh: BCA / Mandiri / BRI" autocomplete="off"></div>
+        </div>
+        <div class="form-actions"><button class="btn btn-primary" type="button" id="save-profile-data">${ic('check', 15)} Simpan Data Profil</button></div>
         <div class="divider"></div>
-        <div class="small muted">Tanda tangan yang disimpan di sini akan otomatis muncul pada form approval Anda.</div>
+        <div class="small muted">Email, nomor HP, rekening, dan bank disimpan pada akun Anda.</div>
       </div>
       <div class="card">
         <div class="card-head"><div><h3>Tanda Tangan Profil</h3><div class="sub">Simpan untuk digunakan ulang pada approval</div></div></div>
@@ -137,6 +144,27 @@ export async function pageProfil() {
     reader.readAsDataURL(file);
   });
   qs('#clear-profile-signature')?.addEventListener('click', () => resetSignaturePad(canvas));
+  qs('#save-profile-data')?.addEventListener('click', async (e) => {
+    const btn = e.currentTarget;
+    btn.disabled = true;
+    try {
+      const result = await api('/api/auth/profile', {
+        method: 'PUT',
+        body: {
+          email: qs('#profile-email')?.value || '',
+          phone_number: qs('#profile-phone')?.value || '',
+          bank_account_number: qs('#profile-bank-account')?.value || '',
+          bank_name: qs('#profile-bank-name')?.value || '',
+        },
+      });
+      state.user = { ...state.user, ...result };
+      toast('Data profil berhasil disimpan');
+    } catch (err) {
+      toast(err.message, 'err');
+    } finally {
+      btn.disabled = false;
+    }
+  });
   qs('#save-profile-signature')?.addEventListener('click', async (e) => {
     const btn = e.currentTarget;
     btn.disabled = true;
