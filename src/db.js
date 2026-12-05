@@ -689,8 +689,8 @@ export function seedDatabase({ reset = false } = {}) {
       return [
         { level: 1, title: 'Dibuat oleh Admin Keuangan Reg', role: 'admin_reg', uid: userIds[adm?.username] },
         { level: 2, title: 'Diperiksa oleh PM Regional masing-masing', role: 'regional', uid: userIds[pm?.username] },
-        { level: 3, title: 'Diketahui oleh GM Development', role: 'gm_dev', uid: userIds.gmdev },
-        { level: 4, title: 'Disetujui oleh GM Operasional', role: 'gm_ops', uid: userIds.gmops },
+       [3, 'Diketahui oleh GM Operasional', 'gm_ops', ...],
+[4, 'Disetujui oleh Direktur', 'approver', ...],
       ];
     };
     for (const r of REGIONS) {
