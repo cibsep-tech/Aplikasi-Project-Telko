@@ -11,6 +11,7 @@ import {
 const qs = (sel, root = document) => root.querySelector(sel);
 const hasFulfilledAmount = (s) => Boolean(s && (s.approved_amount_set || Number(s.approved_amount) > 0));
 const fulfilledAmountText = (s) => hasFulfilledAmount(s) ? rp(s.approved_amount) : 'Belum diisi';
+const remainingRequestedAmount = (s) => (Number(s?.requested_amount) || 0) - (Number(s?.approved_amount) || 0);
 
 const signaturePadMarkup = (id) => `
   <div class="signature-pad-wrap">
@@ -586,7 +587,7 @@ export async function pageSubmission(route) {
         <div class="summary-line"><span>Nilai Pengajuan yang Dipenuhi</span><b id="sum-fulfilled">${fulfilledAmountText(s)}</b></div>
         ${[1, 2, 3, 4].map((week) => `<div class="summary-line"><span>Dipenuhi Minggu ke-${week}</span><b>${s[`approved_week${week}`] == null ? '—' : rp(s[`approved_week${week}`])}</b></div>`).join('')}
         ${s.status === 'approved' ? `<div class="summary-line"><span>Selisih / Saldo Akhir</span><b>${rp((Number(s.approved_amount) || 0) - (Number(s.requested_amount) || 0))}</b></div>` : ''}
-        <div class="summary-line highlight"><span>${s.status === 'approved' ? 'Dana Disetujui' : 'Dana yang Diajukan'}</span><b id="sum-highlight">${rp(s.status === 'approved' ? s.approved_amount : s.requested_amount)}</b></div>
+        <div class="summary-line highlight"><span>Sisa Dana yang Diajukan</span><b id="sum-highlight">${rp(remainingRequestedAmount(s))}</b></div>
       </div>
       <div class="summary-note">
         <div class="box">
@@ -748,7 +749,7 @@ export async function pageSubmission(route) {
     view.submission.requested_amount = requested;
     const t = qs('#sum-total'); if (t) t.textContent = rp(total);
     const r = qs('#sum-requested'); if (r) r.textContent = rp(requested);
-    const h = qs('#sum-highlight'); if (h) h.textContent = rp(requested);
+    const h = qs('#sum-highlight'); if (h) h.textContent = rp(remainingRequestedAmount(view.submission));
   };
 
   if (editable) {
