@@ -391,7 +391,7 @@ CREATE INDEX IF NOT EXISTS idx_employee_code ON employees(code);
       INSERT INTO approval_steps (regional_id, level, title, role, user_id, employee_code, approver_name, active)
       VALUES (?, ?, ?, ?, ?, ?, ?, 1)
     `);
-    const gmDev = anyUser('gm_dev');
+    const approver = anyUser('approver');
     const gmOps = anyUser('gm_ops');
     tx(() => {
       for (const region of regionRows) {
@@ -401,8 +401,8 @@ CREATE INDEX IF NOT EXISTS idx_employee_code ON employees(code);
         const chain = [
           { level: 1, title: 'Dibuat oleh Admin Keuangan Reg', role: 'admin_reg', user: adm },
           { level: 2, title: 'Diperiksa oleh PM Regional masing-masing', role: 'regional', user: pm },
-          { level: 3, title: 'Diketahui oleh GM Development', role: 'gm_dev', user: gmDev },
-          { level: 4, title: 'Disetujui oleh GM Operasional', role: 'gm_ops', user: gmOps },
+          { level: 3, title: 'Diketahui oleh GM Operasional', role: 'gm_ops', user: gmOps },
+          { level: 4, title: 'Disetujui oleh Direktur', role: 'approver', user: approver },
         ];
         for (const step of chain) {
           const code = step.user?.employee_code || null;

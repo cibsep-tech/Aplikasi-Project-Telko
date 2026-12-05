@@ -36,6 +36,23 @@ function resetSignaturePad(canvas) {
   if (status) status.textContent = 'Gunakan mouse atau sentuhan untuk menandatangani.';
 }
 
+function loadSignatureIntoPad(canvas, signatureData) {
+  if (!canvas || !signatureData) return;
+  const image = new Image();
+  image.onload = () => {
+    const ctx = canvas.getContext('2d');
+    resetSignaturePad(canvas);
+    const scale = Math.min(canvas.width / image.width, canvas.height / image.height);
+    const width = image.width * scale;
+    const height = image.height * scale;
+    ctx.drawImage(image, (canvas.width - width) / 2, (canvas.height - height) / 2, width, height);
+    canvas.dataset.drawn = '1';
+    const status = canvas.closest('.signature-pad-wrap')?.querySelector('[data-signature-status]');
+    if (status) status.textContent = 'Tanda tangan Profile siap digunakan.';
+  };
+  image.src = signatureData;
+}
+
 function bindSignaturePad(canvas) {
   if (!canvas || canvas.dataset.bound) return;
   canvas.dataset.bound = '1';
@@ -101,21 +118,14 @@ export async function pageProfil() {
     ${pageHead('Profil Saya', 'Kelola data akun dan tanda tangan untuk approval', '')}
     <div class="grid grid-2">
       <div class="card card-pad">
-        <div class="section-title">Informasi Pengguna &amp; Rekening</div>
+        <div class="section-title">Informasi Pengguna</div>
         <div class="stat-strip" style="gap:18px;margin-top:12px">
           <div class="item"><div class="l">Nama</div><div class="v" style="font-size:14px">${esc(u.name || '')}</div></div>
           <div class="item"><div class="l">Username</div><div class="v" style="font-size:14px">${esc(u.username || '')}</div></div>
           <div class="item"><div class="l">Jabatan</div><div class="v" style="font-size:14px">${esc(u.title || roleLabel(u.role))}</div></div>
         </div>
-        <div class="form-grid" style="margin-top:16px">
-          <div class="field"><label>Email</label><input class="input" id="profile-email" type="email" value="${esc(u.email || '')}" placeholder="nama@perusahaan.com" autocomplete="email"></div>
-          <div class="field"><label>No. HP</label><input class="input" id="profile-phone" type="tel" value="${esc(u.phone_number || '')}" placeholder="08xxxxxxxxxx" autocomplete="tel"></div>
-          <div class="field"><label>No. Rekening</label><input class="input" id="profile-bank-account" value="${esc(u.bank_account_number || '')}" placeholder="Nomor rekening" inputmode="numeric" autocomplete="off"></div>
-          <div class="field"><label>Nama Bank</label><input class="input" id="profile-bank-name" value="${esc(u.bank_name || '')}" placeholder="Contoh: BCA / Mandiri / BRI" autocomplete="off"></div>
-        </div>
-        <div class="form-actions"><button class="btn btn-primary" type="button" id="save-profile-data">${ic('check', 15)} Simpan Data Profil</button></div>
         <div class="divider"></div>
-        <div class="small muted">Email, nomor HP, rekening, dan bank disimpan pada akun Anda.</div>
+        <div class="small muted">Tanda tangan yang disimpan di sini akan otomatis muncul pada form approval Anda.</div>
       </div>
       <div class="card">
         <div class="card-head"><div><h3>Tanda Tangan Profil</h3><div class="sub">Simpan untuk digunakan ulang pada approval</div></div></div>
@@ -145,27 +155,6 @@ export async function pageProfil() {
     reader.readAsDataURL(file);
   });
   qs('#clear-profile-signature')?.addEventListener('click', () => resetSignaturePad(canvas));
-  qs('#save-profile-data')?.addEventListener('click', async (e) => {
-    const btn = e.currentTarget;
-    btn.disabled = true;
-    try {
-      const result = await api('/api/auth/profile', {
-        method: 'PUT',
-        body: {
-          email: qs('#profile-email')?.value || '',
-          phone_number: qs('#profile-phone')?.value || '',
-          bank_account_number: qs('#profile-bank-account')?.value || '',
-          bank_name: qs('#profile-bank-name')?.value || '',
-        },
-      });
-      state.user = { ...state.user, ...result };
-      toast('Data profil berhasil disimpan');
-    } catch (err) {
-      toast(err.message, 'err');
-    } finally {
-      btn.disabled = false;
-    }
-  });
   qs('#save-profile-signature')?.addEventListener('click', async (e) => {
     const btn = e.currentTarget;
     btn.disabled = true;
@@ -666,8 +655,8 @@ export async function pageSubmission(route) {
         <div class="status muted">${esc(s.submitted_at ? `Diajukan ${fmtDate(s.submitted_at)}` : 'Belum diajukan')}</div>
       </div>
       ${signBox('Diperiksa oleh', 'PM Regional', approvalByRole('regional', 1))}
-      ${signBox('Diketahui oleh', 'GM Development', approvalByRole('gm_dev', 2))}
-      ${signBox('Disetujui oleh', 'GM Operasional', approvalByRole('gm_ops', 3))}
+      ${signBox('Diketahui oleh', 'GM Operasional', approvalByRole('gm_ops', 2))}
+      ${signBox('Disetujui oleh', 'Direktur', approvalByRole('gapprover', 3))}
     </div>`;
 
   const approvalAction = pending ? `
@@ -1026,7 +1015,9 @@ export async function pageSubmission(route) {
   });
 
   if (pending) {
-    bindSignaturePad(qs('#approve-signature'));
+    const approvalSignaturePad = qs('#approve-signature');
+    bindSignaturePad(approvalSignaturePad);
+    loadSignatureIntoPad(approvalSignaturePad, state.user?.signature_data);
     document.querySelectorAll('[data-approve-week]').forEach((input) => input.addEventListener('input', () => {
       const inputs = [...document.querySelectorAll('[data-approve-week]')];
       if (!inputs.some((item) => String(item.value || '').trim())) return;
