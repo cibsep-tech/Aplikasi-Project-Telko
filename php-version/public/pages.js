@@ -9,6 +9,7 @@ import {
 } from './core.js';
 
 const qs = (sel, root = document) => root.querySelector(sel);
+const remainingRequestedAmount = (s) => (Number(s?.requested_amount) || 0) - (Number(s?.approved_amount) || 0);
 
 /* ================================================================== */
 /* Dashboard                                                          */
@@ -308,7 +309,7 @@ export async function pageSubmission(route) {
         <div class="summary-line"><span>Estimasi Kebutuhan (Diajukan)</span><b id="sum-requested">${rp(s.requested_amount)}</b></div>
         ${s.status === 'approved' ? `<div class="summary-line"><span>Pengajuan Dana (Disetujui)</span><b>${rp(s.approved_amount)}</b></div>
         <div class="summary-line"><span>Selisih / Saldo Akhir</span><b>${rp((Number(s.approved_amount) || 0) - (Number(s.requested_amount) || 0))}</b></div>` : ''}
-        <div class="summary-line highlight"><span>${s.status === 'approved' ? 'Dana Disetujui' : 'Dana yang Diajukan'}</span><b id="sum-highlight">${rp(s.status === 'approved' ? s.approved_amount : s.requested_amount)}</b></div>
+        <div class="summary-line highlight"><span>Sisa Dana yang Diajukan</span><b id="sum-highlight">${rp(remainingRequestedAmount(s))}</b></div>
       </div>
       <div class="summary-note">
         <div class="box">
@@ -439,7 +440,7 @@ export async function pageSubmission(route) {
     view.submission.requested_amount = requested;
     const t = qs('#sum-total'); if (t) t.textContent = rp(total);
     const r = qs('#sum-requested'); if (r) r.textContent = rp(requested);
-    const h = qs('#sum-highlight'); if (h) h.textContent = rp(requested);
+    const h = qs('#sum-highlight'); if (h) h.textContent = rp(remainingRequestedAmount(view.submission));
   };
 
   if (editable) {
