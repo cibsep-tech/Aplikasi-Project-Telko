@@ -401,8 +401,8 @@ CREATE INDEX IF NOT EXISTS idx_employee_code ON employees(code);
         const chain = [
           { level: 1, title: 'Dibuat oleh Admin Keuangan Reg', role: 'admin_reg', user: adm },
           { level: 2, title: 'Diperiksa oleh PM Regional masing-masing', role: 'regional', user: pm },
-          { level: 3, title: 'Diketahui oleh GM Development', role: 'gm_dev', user: gmDev },
-          { level: 4, title: 'Disetujui oleh GM Operasional', role: 'gm_ops', user: gmOps },
+          [3, 'Diketahui oleh GM Operasional', 'gm_ops', ...],
+[4, 'Disetujui oleh Direktur', 'approver', ...],
         ];
         for (const step of chain) {
           const code = step.user?.employee_code || null;
