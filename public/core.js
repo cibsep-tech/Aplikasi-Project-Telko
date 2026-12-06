@@ -376,7 +376,7 @@ export async function renderLogin(error = '') {
           </div>
         </div>
       </div>
-      <div class="login-foot">© ${new Date().getFullYear()} PT. Raih Bintang — Continues Improvement. Akses terbatas untuk karyawan.</div>
+      <div class="login-foot">© ${new Date().getFullYear()} PT. Raih Bintang — Created By Cibsep. Akses terbatas untuk karyawan.</div>
     </div>
     <div class="login-panel">
       <div class="login-box">
