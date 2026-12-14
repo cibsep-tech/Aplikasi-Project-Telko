@@ -361,8 +361,8 @@ export async function pageSubmission(route) {
         <div class="status muted">${esc(s.submitted_at ? `Diajukan ${fmtDate(s.submitted_at)}` : 'Belum diajukan')}</div>
       </div>
       ${signBox('Diperiksa oleh', 'PM Regional', approvalByRole('regional', 1))}
-      ${signBox('Diketahui oleh', 'Head Finance', approvalByRole('finance', 2))}
-      ${signBox('Disetujui oleh', 'Direktur', approvalByRole('direktur', 3))}
+      ${signBox('Diketahui oleh', 'Head Finance', approvalByRole('Finance Head Office', 2))}
+      ${signBox('Disetujui oleh', 'Direktur', approvalByRole('Approver Head Office', 3))}
     </div>`;
 
   const approvalAction = pending ? `
