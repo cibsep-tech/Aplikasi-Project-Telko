@@ -683,7 +683,7 @@ export async function pageSubmission(route) {
         <div class="status muted">${esc(s.submitted_at ? `Diajukan ${fmtDate(s.submitted_at)}` : 'Belum diajukan')}</div>
       </div>
       ${signBox('Diperiksa oleh', 'PM Regional', approvalByRole('regional', 1))}
-      ${signBox('Diketahui oleh', 'GM Operasional', approvalByRole('gm_ops', 2))}
+      ${signBox('Diketahui oleh', 'Head Finance', approvalByRole('finance', 2))}
       ${signBox('Disetujui oleh', 'Direktur', approvalByRole('gapprover', 3))}
     </div>`;
 
@@ -2011,7 +2011,7 @@ export async function pageMasterApproval() {
         <div class="small muted" style="margin-top:12px">Tahap dijalankan berurutan. Approver dipilih dari <b>Daftar Karyawan</b> (kode 01.xx.xxx). Jika karyawan memiliki akun login (ditandai “akun”), tahap langsung tertuju ke akun tersebut; jika belum, semua pengguna dengan role tahap dapat menyetujui. Opsi “Otomatis” berarti seluruh pengguna dengan role tersebut dapat menyetujui.</div>
       </div>
     </div>
-    <div class="notice info">${ic('shield', 17)}<div><b>Alur standar 4 tahap.</b> <b>Dibuat oleh Admin Keuangan Reg</b> (otomatis terisi saat pengajuan diajukan) → <b>Diperiksa oleh PM Regional masing-masing</b> → <b>Diketahui oleh GM Development</b> → <b>Disetujui oleh GM Operasional</b>. Perubahan alur hanya berlaku untuk pengajuan yang diajukan setelah disimpan.</div></div>`;
+    <div class="notice info">${ic('shield', 17)}<div><b>Alur standar 4 tahap.</b> <b>Dibuat oleh Admin Keuangan Reg</b> (otomatis terisi saat pengajuan diajukan) → <b>Diperiksa oleh PM Regional masing-masing</b> → <b>Diketahui oleh Head Finance</b> → <b>Disetujui oleh Direktur</b>. Perubahan alur hanya berlaku untuk pengajuan yang diajukan setelah disimpan.</div></div>`;
 
   renderPage('master-approval', 'Alur Approval', 'Master Data', body, { period: false });
   paint();
