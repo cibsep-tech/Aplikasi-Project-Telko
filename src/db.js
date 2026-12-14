@@ -678,8 +678,8 @@ export function seedDatabase({ reset = false } = {}) {
     // Alur approval 4 tahap per regional:
     // 1. Dibuat oleh Admin Keuangan Regional (otomatis terisi saat diajukan)
     // 2. Diperiksa oleh PM Regional
-    // 3. Diketahui oleh GM Development
-    // 4. Disetujui oleh GM Operasional
+    // 3. Diketahui oleh Head Finance
+    // 4. Disetujui oleh Direktur
     const insStep = db.prepare(
       'INSERT INTO approval_steps (regional_id, level, title, role, user_id, active) VALUES (?, ?, ?, ?, ?, 1)'
     );
