@@ -401,8 +401,8 @@ CREATE INDEX IF NOT EXISTS idx_employee_code ON employees(code);
         const chain = [
           { level: 1, title: 'Dibuat oleh Admin Keuangan Reg', role: 'admin_reg', user: adm },
           { level: 2, title: 'Diperiksa oleh PM Regional masing-masing', role: 'regional', user: pm },
-          { level: 3, title: 'Diketahui oleh Head Finance', role: 'finance', user: finance },
-          { level: 4, title: 'Disetujui oleh Direktur', role: 'Approver Head Office', user: approver },
+          { level: 3, title: 'Diketahui oleh Head Finance', role: 'finance head office', user: finance },
+          { level: 4, title: 'Disetujui oleh Direktur', role: 'approver Head Office', user: approver },
         ];
         for (const step of chain) {
           const code = step.user?.employee_code || null;
@@ -689,8 +689,8 @@ export function seedDatabase({ reset = false } = {}) {
       return [
         { level: 1, title: 'Dibuat oleh Admin Keuangan Reg', role: 'admin_reg', uid: userIds[adm?.username] },
         { level: 2, title: 'Diperiksa oleh PM Regional masing-masing', role: 'regional', uid: userIds[pm?.username] },
-        { level: 3, title: 'Diketahui oleh Head Finance', role: 'finance', uid: userIds.finance },
-        { level: 4, title: 'Disetujui oleh Direktur', role: 'Approver Head Office ', uid: userIds.direktur },
+        { level: 3, title: 'Diketahui oleh Head Finance', role: 'finance head office', uid: userIds.finance },
+        { level: 4, title: 'Disetujui oleh Direktur', role: 'approver Head Office ', uid: userIds.direktur },
       ];
     };
     for (const r of REGIONS) {
